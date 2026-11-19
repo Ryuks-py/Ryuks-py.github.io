@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <title>David Montanha · Portfólio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Portfólio de David, desenvolvedor full-stack e fundador da Typpla /code studio: sistemas de gestão, SaaS, apps Android e sites.">
+<meta name="description" content="Portfólio de David Montanha, desenvolvedor full-stack e fundador da Typpla /code studio: sistemas de gestão, SaaS, apps Android e sites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800;125,900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
@@ -597,7 +597,7 @@ a:hover>.roll>span,button:hover>.roll>span{transform:translateY(-100%)}
     <div class="blob b" aria-hidden="true"></div>
     <div class="hero-grid" aria-hidden="true"></div>
     <canvas class="hero-cv" id="hcv" aria-hidden="true"></canvas>
-    <h1 class="hero-name">DAVID<span class="sr">, desenvolvedor full-stack</span></h1>
+    <h1 class="hero-name">FULL-STACK<span class="sr">: David Montanha, desenvolvedor</span></h1>
     <div class="wrap hero-foot">
       <div>
         <p class="hero-k">Gravataí, RS · Typpla /code studio</p>
@@ -606,7 +606,7 @@ a:hover>.roll>span,button:hover>.roll>span{transform:translateY(-100%)}
       <div class="hero-side">
         <p>Sistemas de gestão, SaaS por assinatura, app Android e sites. Do banco de dados ao último pixel, feito por uma pessoa só.</p>
         <a href="#sistemas" class="btn btn-p" data-magnetic><span>Ver o trabalho <i class="arr">↓</i></span></a>
-        <div class="hint"><span class="mouse"></span>role ou passe o mouse no nome</div>
+        <div class="hint"><span class="mouse"></span>role ou passe o mouse nas letras</div>
       </div>
     </div>
   </section>
@@ -922,7 +922,7 @@ a:hover>.roll>span,button:hover>.roll>span{transform:translateY(-100%)}
 </main>
 
 <footer class="wrap foot">
-  <span>© 2026 David · Typpla /code studio</span>
+  <span>© 2026 David Montanha · Typpla /code studio</span>
   <span>Gravataí, RS · feito à mão, commit por commit</span>
 </footer>
 
@@ -1098,10 +1098,11 @@ a:hover>.roll>span,button:hover>.roll>span{transform:translateY(-100%)}
     o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'middle';
     o.font = `800 ${fs}px Archivo, "Arial Black", sans-serif`;
     try { o.letterSpacing = (-fs * .05) + 'px'; } catch (e) {}
-    const larg = o.measureText('DAVID').width, max = W * (W < 700 ? .9 : .82);
-    if (larg > max) { const k = max / larg; o.font = `800 ${fs * k}px Archivo, "Arial Black", sans-serif`; try { o.letterSpacing = (-fs * k * .05) + 'px'; } catch (e) {} }
-    const cy = W < 820 ? H * .36 : H * .42;
-    o.fillText('DAVID', W / 2, cy);
+    const LINES = W < 700 ? ['FULL', 'STACK'] : ['FULL-STACK'];
+    const larg = Math.max(...LINES.map(t => o.measureText(t).width)), max = W * (W < 700 ? .9 : .86);
+    let f2 = fs; if (larg > max) { const k = max / larg; f2 = fs * k; o.font = `800 ${f2}px Archivo, "Arial Black", sans-serif`; try { o.letterSpacing = (-f2 * .05) + 'px'; } catch (e) {} }
+    const cy = W < 820 ? H * .36 : H * .42, lh = f2 * .92;
+    LINES.forEach((t, i) => o.fillText(t, W / 2, cy + (i - (LINES.length - 1) / 2) * lh));
     const data = o.getImageData(0, 0, W, H).data;
     const step = W < 700 ? 4 : W < 1200 ? 5 : 6;
     const old = P; P = [];
