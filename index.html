@@ -341,6 +341,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .shots .dots button.on{background:var(--violet);width:34px}
 .card-meta{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;color:var(--mute);border-top:1px solid var(--ink-3);padding-top:16px}
 .card-meta b{color:var(--cream);font-weight:500}
+.oss-vis{display:grid;grid-template-columns:auto 1fr;grid-template-rows:minmax(0,1fr);align-items:stretch;background:radial-gradient(circle closest-side at 20% 30%,rgba(210,255,58,.16),transparent 100%),var(--ink)}
+.oss-vis video{height:100%;min-height:0;width:auto;aspect-ratio:9/16;display:block;object-fit:cover;border-right:1px solid var(--ink-3);background:var(--ink)}
+.oss-vis .real{position:absolute;right:10px;top:10px;z-index:2;font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(11,11,12,.78);color:var(--mint);white-space:nowrap}
+.oss-term{margin:0;padding:44px 16px 14px;font-family:var(--f-mono);font-size:12px;line-height:1.55;color:var(--mute);white-space:pre;overflow:hidden}
+.oss-term b{color:var(--violet);font-weight:500}.oss-term i{color:var(--violet);font-style:normal}
+.oss-links a{color:var(--cream);text-decoration:none;transition:color .2s}.oss-links a:hover{color:var(--violet)}
+@media (max-width:520px){.oss-term{font-size:9.6px;padding:14px 8px 8px}.oss-vis .real{display:none}}
 .card.end{background:linear-gradient(160deg,var(--violet-deep),#1E2408);border-color:transparent;justify-content:center;align-items:flex-start}
 .card.end h3{font-size:clamp(40px,4vw,58px)}
 .card.end p{color:rgba(241,241,236,.8)}
@@ -738,10 +745,30 @@ a:hover>.roll>span,button:hover>.roll>span{transform:translateY(-100%)}
         <p class="eyebrow">Projetos</p>
         <h2 class="h2 split">Tudo que está<br><em>no meu git.</em></h2>
       </div>
-      <p>Repositórios privados, então aqui vai o que cada um faz e com o que foi feito. Arraste os olhos para o lado: a página anda sozinha.</p>
+      <p>O primeiro é aberto: dá para ler o código e rodar. Os outros são privados, então aqui vai o que cada um faz e com o que foi feito. Arraste os olhos para o lado: a página anda sozinha.</p>
     </div>
     <div class="rail-pin" id="rail-pin">
       <div class="rail" id="rail">
+
+        <article class="card tilt oss">
+          <div class="card-top"><span class="card-n">Open source · ferramenta</span><span class="tag live">público no GitHub</span></div>
+          <h3>git retro<em>a retrospectiva do ano no git</em></h3>
+          <div class="card-vis oss-vis">
+            <span class="real">vídeo gerado pela ferramenta</span>
+            <video src="assets/video/git-retro.mp4" poster="assets/img/git-retro-poster.webp" muted loop playsinline preload="none" aria-label="Vídeo de stories gerado pelo git retro com um ano de demonstração"></video>
+            <pre class="oss-term" aria-label="Saída do comando"><b>$</b> git-retro ~/projetos
+→ 7 repositórios
+  você = 3 e-mails juntados
+<i>✓</i> 776 commits
+  página + vídeo
+  para os stories
+
+<b>$</b> git-retro --team</pre>
+          </div>
+          <p>Um comando lê os repositórios do computador e gera uma página animada e um vídeo para os stories: calendário do ano, horário de pico, personalidade e modo equipe com prêmios. Roda 100% local, sem nenhuma dependência.</p>
+          <div class="chips"><span>Python</span><span>Canvas</span><span>WebCodecs</span><span>MP4 na mão</span><span>Open source</span></div>
+          <div class="card-meta oss-links"><a href="https://github.com/Ryuks-py/git-retro" target="_blank" rel="noopener">código no GitHub →</a><a href="https://ryuks-py.github.io/git-retro/pt.html" target="_blank" rel="noopener">ver a demo →</a></div>
+        </article>
 
         <article class="card tilt">
           <div class="card-top"><span class="card-n">SaaS · assinatura</span><span class="tag live">no ar em teste</span></div>
@@ -1414,6 +1441,15 @@ a:hover>.roll>span,button:hover>.roll>span{transform:translateY(-100%)}
     if (el.closest(SKIP) || el.closest('.tx') || el.querySelector('img, .btn, [data-count]') || !el.textContent.trim()) return;
     el.classList.add('tx', 'tx-wait'); wrapWords(el);
   });
+
+  /* ---------- vídeo do git retro: toca só à vista ---------- */
+  const ossV = $('.oss-vis video');
+  if (ossV) {
+    if (RM) ossV.removeAttribute('autoplay');
+    else new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { ossV.preload = 'auto'; ossV.play().catch(() => {}); } else ossV.pause();
+    }), { threshold: .35 }).observe(ossV);
+  }
 
   /* ---------- links com texto que rola ---------- */
   $$('.nav-links a').forEach(a => { const t = a.textContent.trim(); a.innerHTML = `<span class="roll"><span data-t="${t}">${t}</span></span>`; });
